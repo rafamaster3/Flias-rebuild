@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a39dacde79392c4d968dea3d3c16b52, type: 3}
+  m_Name: Juli 4
+  m_EditorClassIdentifier: 
+  photo: {fileID: 8859582334811924938, guid: 4809e495144851b4a90b326c74340500, type: 3}
+  sprite: {fileID: -722097831136448283, guid: a8ee4242816403e459591ca479d95bfb, type: 3}
+  familyName: Juli 4
+  animation: {fileID: 0}
