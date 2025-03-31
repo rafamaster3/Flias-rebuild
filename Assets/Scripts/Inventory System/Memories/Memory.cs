@@ -9,7 +9,7 @@ public class Memory : MonoBehaviour
     /// </summary>
 
     public Collection memories;
-    public Inventory memoriesInventory;
+    //public Inventory memoriesInventory;
 
     private CollectibleObject collectibleObject;
 
@@ -31,10 +31,7 @@ public class Memory : MonoBehaviour
     //If player collides, adds memory to memoriesInventory
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            memoriesInventory.Add(collectibleObject);
-        }
+        
     }
 
     //Returns random number for the memories index

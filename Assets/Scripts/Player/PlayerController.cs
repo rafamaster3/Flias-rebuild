@@ -8,6 +8,9 @@ public class PlayerController : MonoBehaviour
     public GameEvent FamilyNearby;
     public FamilyData familyNearbyData;
 
+    //To manage inventories added as objects in inspector
+    private InventoryManager inventoryManager;
+
     private Rigidbody2D rb;
     public Vector2 movement;
     public int speed = 10;
@@ -18,6 +21,10 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        if (GetComponentInChildren<InventoryManager>() != null)
+        {
+            inventoryManager = GetComponentInChildren<InventoryManager>();
+        }
     }
 
     public void OnMove(InputValue value)
@@ -37,20 +44,36 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // First, check and store the FamilyData (if a Family component exists)
-        FindFamilyData(collision.gameObject);
-
-        // Then, attempt to find the "FamilyNearbyListener" child.
-        GameEventListener familyNearbyListener = FindFamilyNearbyListener(collision.gameObject);
-
-        // Use the helper method to subscribe the listener if possible.
-        if (!SubscribeFamilyListener(collision.gameObject, familyNearbyListener))
+        //If is a memory, destroy Gameobject (memory collection is managed in the collectible object)
+        if(collision.CompareTag("Memory"))
         {
-            return;
+            Destroy(collision.gameObject);
+        
+            if (inventoryManager.memoriesInventory != null)
+            {
+                inventoryManager.memoriesInventory.Add(collision.gameObject.GetComponent<CollectibleObject>());
+            }
         }
 
-        // Trigger the event so that other systems (like DialogueMessenger) can react.
-        FamilyNearby.TriggerEvent();
+        //If not memory, check if has familyData and subscribe its listener to familyNearbyListener
+        else
+        {
+            // First, check and store the FamilyData (if a Family component exists)
+            FindFamilyData(collision.gameObject);
+
+            // Then, attempt to find the "FamilyNearbyListener" child.
+            GameEventListener familyNearbyListener = FindFamilyNearbyListener(collision.gameObject);
+
+            // Use the helper method to subscribe the listener if possible.
+            if (!SubscribeFamilyListener(collision.gameObject, familyNearbyListener))
+            {
+                return;
+            }
+
+            // Trigger the event so that other systems (like DialogueMessenger) can react.
+            FamilyNearby.TriggerEvent();
+        }
+        
     }
 
     private void OnTriggerExit2D(Collider2D collision)
