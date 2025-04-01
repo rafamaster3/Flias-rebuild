@@ -13,12 +13,12 @@ public class DialogueManager : MonoBehaviour
     public void LoadFamilyData(FamilyData foundFamilyData)
     {
         familyData = foundFamilyData;
-        Debug.Log("FamilyData in player found: " + familyData.familyName);
+        Debug.Log("FamilyData in player found: " + familyData.collectibleName);
     }
 
     public void StartDialogue()
     {
-        Debug.Log("Dialogue started with" + familyData.familyName );
+        Debug.Log("Dialogue started with" + familyData.collectibleName);
 
     }
 }

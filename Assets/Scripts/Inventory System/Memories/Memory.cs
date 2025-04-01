@@ -9,7 +9,7 @@ public class Memory : MonoBehaviour
     /// </summary>
 
     public Collection memories;
-    //public Inventory memoriesInventory;
+    //public Inventory memoriesInventory, List of memory collectibles as a ScripableObject;
 
     private CollectibleObject collectibleObject;
 
@@ -28,11 +28,6 @@ public class Memory : MonoBehaviour
         }
     }
 
-    //If player collides, adds memory to memoriesInventory
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        
-    }
 
     //Returns random number for the memories index
     int RandomCollectible(int listSize)

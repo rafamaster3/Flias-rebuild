@@ -2,21 +2,19 @@ using UnityEngine;
 
 public class Family : MonoBehaviour
 {
-    public FamilyData data;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public FamilyData data;     //SO file that defines this family
+
+    //public Collection familyCollection; //SO list collects all family data to keep track of family found
+
+    private CollectibleObject collectibleObject; //To pass the FamilyData to the CollectibleObject that is used in the inventory
+
     private void Awake()
     {
-        Debug.Log(data.familyName);
+        Debug.Log(data.collectibleName);
         SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.sprite = data.sprite;
+        collectibleObject = GetComponentInChildren<CollectibleObject>();
+        collectibleObject.collectible = data;
     }
-    void Start()
-    {
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    
 }

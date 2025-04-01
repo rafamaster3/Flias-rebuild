@@ -7,7 +7,7 @@ using UnityEngine;
 public class Collectible : ScriptableObject
 {
     public int number;
-    public string spriteName;
+    public string collectibleName;
     public Sprite sprite;
     [field: TextArea]
     public string description;

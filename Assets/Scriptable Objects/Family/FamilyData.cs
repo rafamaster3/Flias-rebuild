@@ -3,11 +3,11 @@ using UnityEngine;
 using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "FamilyData", menuName = "Scriptable Objects/FamilyData")]
-public class FamilyData : ScriptableObject
+public class FamilyData : Collectible
 {
     public Sprite photo;
-    public Sprite sprite;
-    public string familyName;
+    //public Sprite sprite;
+    //public string familyName;
     public Animation animation;
 
 }

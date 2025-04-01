@@ -11,13 +11,14 @@ public class Inventory : MonoBehaviour
     public List<Collectible> collectibles;
 
    public void Add (CollectibleObject collectibleObject)
-    {     
-               
+    {
+        Debug.Log("Inventory.Add called with collectibleObject " +collectibleObject.name);
                 if (!collectibles.Contains(collectibleObject.collectible))
-                {                    
-                    //Add memory to the last of the list
-                    collectibles.Add(collectibleObject.Collect());
-                    Debug.Log("collectible added to " + this.name);
+                {
+            Debug.Log("Collectibles doesn't contains collectible " + collectibleObject.collectible.name);
+            //Add memory to the last of the list
+            collectibles.Add(collectibleObject.Collect());
+                    Debug.Log("collectible" +collectibleObject.name + " added to " + this.name);
 
                 }
             

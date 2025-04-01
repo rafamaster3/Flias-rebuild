@@ -58,6 +58,15 @@ public class PlayerController : MonoBehaviour
         //If not memory, check if has familyData and subscribe its listener to familyNearbyListener
         else
         {
+            Debug.Log("Tag is not Memory");
+            if (inventoryManager.familyInventory != null)
+            {
+                Debug.Log("Family Inventory not null in inventory manager");
+                Debug.Log("CollectibleObject found " + collision.gameObject.GetComponentInChildren<CollectibleObject>().name);
+                inventoryManager.familyInventory.Add(collision.gameObject.GetComponentInChildren<CollectibleObject>());
+                Debug.Log("family"+ collision.gameObject.GetComponentInChildren<CollectibleObject>().name + "added to " +inventoryManager.familyInventory.gameObject.name);  
+            }
+
             // First, check and store the FamilyData (if a Family component exists)
             FindFamilyData(collision.gameObject);
 
@@ -115,7 +124,7 @@ public class PlayerController : MonoBehaviour
         if (obj.TryGetComponent<Family>(out Family family))
         {
             familyNearbyData = family.data;
-            Debug.Log("Family data stored: " + family.data.familyName);
+            Debug.Log("Family data stored: " + family.data.collectibleName);
         }
         else
         {
