@@ -210,7 +210,10 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Rafa_rest_0: -722097831136448283
+      Rafa_rest_1: 4414045507343835453
+      Rafa_rest_2: 6148478377964011830
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
