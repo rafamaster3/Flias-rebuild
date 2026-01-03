@@ -47,7 +47,6 @@ public class WorldInteraction : MonoBehaviour
         // Unsuscribe to OnInteract event of the player input
         if (playerInput)
             playerInput.actions["Interact"].performed -= InteractPerformed;
-
     }
     void InteractPerformed(InputAction.CallbackContext ctx)
     {
@@ -63,6 +62,9 @@ public class WorldInteraction : MonoBehaviour
 
                 //Activates object interaction sign
                 InteractSign(true);
+                // If available. Use an override method to prepare interaction script for use
+                interactionScript.Enable();
+
         }
     }
 
@@ -77,7 +79,7 @@ public class WorldInteraction : MonoBehaviour
 
             //Dectivates player interaction sign
             InteractSign(false);
-            if(interacted && disableWithPlayerMove)
+            if(interacted && disableWithPlayerMove && interactionScript)
             {
                 interactionScript.Disable();
             }
@@ -86,14 +88,12 @@ public class WorldInteraction : MonoBehaviour
 
         }
     }
-
     public void OnInteract()
     {
-        Debug.Log("Interact without range called");
 
         if (inRange)
         {
-            Debug.Log("Interact succesfull");
+            //Debug.Log("Interact succesfull");
             interactionScript.Interact();
             interacted = true;
 

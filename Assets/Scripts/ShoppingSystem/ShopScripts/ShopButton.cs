@@ -8,7 +8,7 @@ using System.Collections.Generic;
 /// that can be collected in an inventory.
 /// </summary>
 
-public class ShopButton : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler
+public class ShopButton : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler, ISubmitHandler
 {
     public Item item; // Set Item in the inspector
     public int amountAvailable; 
@@ -28,17 +28,10 @@ public class ShopButton : MonoBehaviour, IPointerClickHandler, IPointerEnterHand
     private Wallet activeWallet; // Reference to the active player's wallet
     private ItemCollector itemCollector; // Reference to the active ItemCollector in the scene
 
-    private void Start()
+    private void Awake()
     {
-        // Assign correct wallet
-        AssignCorrectWallet();
-
-        // Initialize the amount available and price texts
-        amountText.text = amountAvailable.ToString();
-        priceText.text = price.ToString();
-
         // FInd and set UI to display description panel and text
-        // Uses a parent GameObject named "ShopDisplay" to find the ItemInfoPanel this makes sure the find is alwas looking for an active oject
+        // Uses a parent GameObject named "ShopDisplay" to find the ItemInfoPanel this makes sure the find is alwas looking for an active object
         if (!GameObject.Find("ShopDisplay"))
         {
             Debug.LogError("ShopDisplay GameObject not found in the scene. Please ensure it is present and active and is a parent of the HopButton game object.");
@@ -52,7 +45,15 @@ public class ShopButton : MonoBehaviour, IPointerClickHandler, IPointerEnterHand
             infoText = infoPanel.GetComponentInChildren<TextMeshProUGUI>();
             infoPanel.SetActive(false);
         }
-                
+    }
+    private void Start()
+    {
+        // Assign correct wallet
+        AssignCorrectWallet();
+
+        // Initialize the amount available and price texts
+        amountText.text = amountAvailable.ToString();
+        priceText.text = price.ToString();                
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -92,7 +93,10 @@ public class ShopButton : MonoBehaviour, IPointerClickHandler, IPointerEnterHand
     {
         HideInfo();
     }
-
+    public void OnSubmit(BaseEventData eventData)
+    {
+        PurchaseItem();
+    }
     public void PurchaseItem()
     {
         if (FindCollector())
@@ -189,4 +193,6 @@ public class ShopButton : MonoBehaviour, IPointerClickHandler, IPointerEnterHand
             Debug.LogError("WalletManager not found in the scene.");
         }
     }
+
+    
 }
