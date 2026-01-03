@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 32
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85c248993cd07bf4aa49d9b259c2b9ab, type: 3}
+  m_Name: P1_GeneralInventory_AlbumStickers
+  m_EditorClassIdentifier: 
+  inventoryName: Album Inventory
+  category: 2
+  OnInventoryChanged: {fileID: 11400000, guid: bf60540d96a553e42be899eb054810a4, type: 2}
+  itemsCollected: []
+  purchaseBoolEvent: {fileID: 11400000, guid: 9700ce6f59daf874f957e7baecc3743d, type: 2}
+  stackOrder: []
+  description: 'Inventory to store or record: '
+  uniqueItems: 1
+  unlimitedTotalItems: 0
+  itemsStack: 0
+  unlimitedStack: 0
+  maxTotalSlots: 20
+  itemStackLimit: 20
+  maxTotalItems: 100
