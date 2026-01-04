@@ -7,6 +7,8 @@ public class FamilyData : Item
     public Animation animation;
     [SerializeField] TextAsset dialogue;
 
+    public TextAsset Dialogue { get => dialogue; }
+
     private void OnValidate()
     {
         stackable = false;

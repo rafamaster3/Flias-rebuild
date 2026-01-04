@@ -19,3 +19,4 @@ MonoBehaviour:
   description: Juli es primo de Rafa, pero parece gemelo
   photo: {fileID: 8859582334811924938, guid: 4809e495144851b4a90b326c74340500, type: 3}
   animation: {fileID: 0}
+  dialogue: {fileID: 4900000, guid: b0055e4c9dc60fa49b92a32187eb37c2, type: 3}
