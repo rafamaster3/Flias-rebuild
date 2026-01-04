@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e2c9d797b8a6a945ae22824a50428cd, type: 3}
   m_Name: LennonStamp
   m_EditorClassIdentifier: 
-  ItemID: 
   itemName: LennonStamp
   sprite: {fileID: 3490558418983231677, guid: c3bfa76165bfcce4b9e49b28b9acbb50, type: 3}
   itemCategory: 1

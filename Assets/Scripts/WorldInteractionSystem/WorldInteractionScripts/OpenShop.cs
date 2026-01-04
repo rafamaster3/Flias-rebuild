@@ -35,9 +35,11 @@ public class OpenShop : InteractionScript
     }
     public override void Disable()
     {
-        if (playerInput)
+        if (playerInput && playerInput.actions.enabled)
+        {
             playerInput.SwitchCurrentActionMap(initialActionMap.name);
             Debug.Log("Action map changed back to " + initialActionMap.name);
+        }
         if (shop)
             shop.SetActive(false);
     }

@@ -17,6 +17,11 @@ public class GeneralInventory : Inventory
     [SerializeField] private int itemStackLimit = 20;
     [SerializeField] private int maxTotalItems = 100;
 
+    private void Awake()
+    {
+        
+    }
+
     // When enabled organize inventory items into stacks to know how mamny slots there are occupied
     private void OnEnable()
     {
@@ -46,7 +51,7 @@ public class GeneralInventory : Inventory
         // Reject if we’ve already hit the total-item limit
         if (!underTotalItemLimit)
         {
-            base.purchaseBoolEvent.Raise(false); // Notify that item was not added
+            base.itemAddedBoolEvent.Raise(false); // Notify that item was not added
             return false;
         }
 
@@ -55,7 +60,7 @@ public class GeneralInventory : Inventory
             // Unique-stacks only allow one instance
             if (uniqueItems && hasStack)
             {
-                base.purchaseBoolEvent.Raise(false); // Notify that item was not added
+                base.itemAddedBoolEvent.Raise(false); // Notify that item was not added
 
                 return false;
             }
@@ -70,7 +75,7 @@ public class GeneralInventory : Inventory
 
                 //Debug.Log("hasStack && canExtendStack");
                 
-                base.purchaseBoolEvent.Raise(true); // Notify that item was added
+                base.itemAddedBoolEvent.Raise(true); // Notify that item was added
 
                 return true;
             }
@@ -81,13 +86,13 @@ public class GeneralInventory : Inventory
                 AddToInventory(item);
                 //Debug.Log("!hasStack && canCreateNewStack");
 
-                base.purchaseBoolEvent.Raise(true); // Notify that item was added
+                base.itemAddedBoolEvent.Raise(true); // Notify that item was added
 
                 return true;
             }
 
             // Otherwise, no valid move
-            base.purchaseBoolEvent.Raise(false); // Notify that item was not added
+            base.itemAddedBoolEvent.Raise(false); // Notify that item was not added
             return false;
         }
         else // no stacking: each item consumes one slot
@@ -95,7 +100,7 @@ public class GeneralInventory : Inventory
             // Unique items only allow one slot per type
             if (uniqueItems && hasStack)
             {
-                base.purchaseBoolEvent.Raise(false); // Notify that item was not added
+                base.itemAddedBoolEvent.Raise(false); // Notify that item was not added
                 return false;
             }
 
@@ -107,11 +112,11 @@ public class GeneralInventory : Inventory
                 //Debug.Log($"UnlimitedTotalItems {unlimitedTotalItems}");
                 //Debug.Log($"current slots {totalSlots}, max slots {maxTotalSlots}");
 
-                base.purchaseBoolEvent.Raise(true); // Notify that item was added
+                base.itemAddedBoolEvent.Raise(true); // Notify that item was added
                 return true;
             }
 
-            base.purchaseBoolEvent.Raise(false); // Notify that item was not added
+            base.itemAddedBoolEvent.Raise(false); // Notify that item was not added
             return false;
         }
 

@@ -43,6 +43,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        // Saves player position constantly
+        var playerState = GetComponent<PlayerState>();
+        playerState.PlayerData.Position = transform.position;
+        playerState.PlayerData.Rotation = transform.rotation;
+
         //Note: Animator should create a blend tree for the 8 directions and set motion values according to values on DefineLastDirection()
         animator.SetFloat("Blend", lastDirection);
         animator.SetFloat("X", rb.linearVelocity.x);
@@ -71,7 +76,9 @@ public class PlayerMovement : MonoBehaviour
         isUpdatingLastDirection = false;
     }
     public void OnInteract()
-    { Debug.Log("Player interaction registered"); }
+    { 
+        // Debug.Log("Player interaction registered");
+    }
     public void OnMove(InputValue value)
     {
         //Debug.Log("InputValue: " + value);

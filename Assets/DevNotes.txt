@@ -1,8 +1,9 @@
-DevNotes:
+DevNotes - Flias Rebuild:
 
 
 
 Next:
 
+- InteractSign not only Sprite renderer so the sign can be text for floating dialogues
 - Add button to shops/interactables prefab to interact with a touch on mobile
 - If needed define a way to interact only with one object. Raycast may be the best to interact only with objects/persons you're looking at. Alternatively, suscribing OnInteract event from the player collider and use OverlapSphere to suscribe only the first object detected by the player collider

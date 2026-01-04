@@ -2,16 +2,7 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public class FloatReference
+public class FloatReference:VariableReference<float>
 {
-    public bool UseConstant;
-    public float ConstantValue;
-    public FloatVariable Variable;
-    public float Value
-    {
-        get
-        {
-            return UseConstant ? ConstantValue : Variable.Value; 
-        }
-    }
+
 }

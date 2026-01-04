@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4350969246889020412}
   - component: {fileID: 910300269168645917}
   m_Layer: 0
-  m_Name: PurchaseListener
+  m_Name: TryAddItemListener
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

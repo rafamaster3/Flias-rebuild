@@ -12,8 +12,6 @@ using UnityEngine.InputSystem;
 /// Is here instead of using Inventory manager to allow inventory manager 
 /// to manage inventories outside the player prefab  
 /// i.e to manage inventories from different player characters or other circumstances
-/// 
-/// Remember: to add a Player Input Component to this same object in the inspector
 /// </summary>
 
 public class ItemCollector : MonoBehaviour

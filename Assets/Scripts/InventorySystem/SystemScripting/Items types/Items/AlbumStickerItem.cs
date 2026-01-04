@@ -4,7 +4,7 @@ using UnityEngine;
 public class AlbumStickerItem : Item
 {
     [SerializeField] public Sprite albumStickerSprite;
-    [SerializeField] public enum StampRarity
+    public enum StampRarity
         {
         common,
         uncommon,

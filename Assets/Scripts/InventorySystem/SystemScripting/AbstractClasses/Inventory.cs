@@ -17,7 +17,7 @@ public abstract class Inventory : ScriptableObject
     [SerializeField] public InventoryCategory category;
     [SerializeField] public VoidEvent OnInventoryChanged; // "Raised whenever Add/Remove/Clear runs"    
     [SerializeField] public List<Item> itemsCollected = new List<Item>();
-    [SerializeField] public BoolEvent purchaseBoolEvent; // To notify if item was or not added
+    [SerializeField] public BoolEvent itemAddedBoolEvent; // To notify if item was or not added
 
     //Keeps track of amount of items stacked in a slot
     public Dictionary<string, int> countStack = new Dictionary<string, int>();
@@ -132,5 +132,29 @@ public abstract class Inventory : ScriptableObject
                 stackOrder.Remove(itemName);
             }
         }
-    }    
+    }
+
+    // -------------------------------
+    // SaveLoad helpers
+    public List<string> GetItemIDs()
+    {
+        List<string> ids = new();
+        foreach (var item in itemsCollected)
+            ids.Add(item.ItemID);
+        return ids;
+    }
+
+    public void LoadFromIDs(List<string> ids)
+    {
+        itemsCollected.Clear();
+        foreach (var id in ids)
+        {
+            var item = ItemDatabase.Instance.GetItemByID(id);
+
+            if (item != null)
+                itemsCollected.Add(item);
+            else
+                Debug.LogWarning($"Item ID not found: {id}");
+        }
+    }
 }

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: P1_GeneralInventory_Items
   m_EditorClassIdentifier: 
   inventoryName: General Inventory
-  category: 0
+  category: 1
   OnInventoryChanged: {fileID: 11400000, guid: bf60540d96a553e42be899eb054810a4, type: 2}
   itemsCollected:
   - {fileID: 11400000, guid: 1e7fdf6ae2ffa7e429a68749cd1a804a, type: 2}
-  purchaseBoolEvent: {fileID: 11400000, guid: 9700ce6f59daf874f957e7baecc3743d, type: 2}
+  itemAddedBoolEvent: {fileID: 11400000, guid: 9700ce6f59daf874f957e7baecc3743d, type: 2}
   stackOrder:
   - Basic healing Potion
   description: 'Inventory to store or record: '

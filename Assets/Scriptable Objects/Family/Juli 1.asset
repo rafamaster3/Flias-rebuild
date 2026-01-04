@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a39dacde79392c4d968dea3d3c16b52, type: 3}
   m_Name: Juli 1
   m_EditorClassIdentifier: 
-  number: 0
-  collectibleName: Juli 1
+  itemName: Juli1
   sprite: {fileID: -722097831136448283, guid: a8ee4242816403e459591ca479d95bfb, type: 3}
+  itemCategory: 0
+  stackable: 0
   description: 
-  collected: 0
   photo: {fileID: 8859582334811924938, guid: 4809e495144851b4a90b326c74340500, type: 3}
   animation: {fileID: 0}

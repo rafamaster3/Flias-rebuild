@@ -5,6 +5,7 @@
 
 public enum InventoryCategory
 {
+    Family,
     General,
     Stamps,
     AlbumStickers,

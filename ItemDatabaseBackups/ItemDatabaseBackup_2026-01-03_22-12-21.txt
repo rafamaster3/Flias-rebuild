@@ -1,0 +1,22 @@
+=== ITEM DATABASE BACKUP ===
+Generated: 03/01/2026 10:12:21 p. m.
+
+Backup location:
+C:/Users/Rafa/Unity/1-Proyecto familia/Flias rebuild/Flias-rebuild/Assets\../ItemDatabaseBackups
+
+Item Name: LennonStamp
+ID: LennonStamp54bcb6aa-7fa5-45d3-9ffa-ffda1efee33b
+
+Item Name: MediumPotionItem
+ID: Medium healing potione5332f8b-d0e9-4ceb-b6fe-7169fce1be80
+
+Item Name: BasicPotionItem
+ID: Basic healing Potion328f2aac-4eaf-450c-853a-6a1a7ffa6111
+
+Item Name: YoloAlbumStickerItem
+ID: Yolo Sticker341bd01f-2fa0-4ed9-97bb-00c26d9f922a
+
+Item Name: PineappleTownStamp
+ID: f38a3eb8-46eb-4d6b-a510-e40d641e6b8f
+
+Total items: 5

@@ -1,13 +1,16 @@
-using Unity.Properties;
 using UnityEngine;
-using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "FamilyData", menuName = "Scriptable Objects/FamilyData")]
-public class FamilyData : Collectible
+public class FamilyData : Item
 {
-    public Sprite photo;
-    //public Sprite sprite;
-    //public string familyName;
+    public Sprite photo;    
     public Animation animation;
 
+    private void OnValidate()
+    {
+        stackable = false;
+        itemCategory = InventoryCategory.Family;
+        AutoGenerateID();
+    }
+    
 }

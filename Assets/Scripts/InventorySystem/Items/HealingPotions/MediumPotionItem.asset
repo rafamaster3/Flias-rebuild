@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0866f4874b2333c448719730c39333e4, type: 3}
   m_Name: MediumPotionItem
   m_EditorClassIdentifier: 
-  ItemID: 
   itemName: Medium healing potion
   sprite: {fileID: -8239665472022224647, guid: 9603114b902c5ea429c768d4c39dd739, type: 3}
   itemCategory: 0

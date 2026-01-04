@@ -16,7 +16,7 @@ MonoBehaviour:
   category: 1
   OnInventoryChanged: {fileID: 11400000, guid: bf60540d96a553e42be899eb054810a4, type: 2}
   itemsCollected: []
-  purchaseBoolEvent: {fileID: 11400000, guid: 9700ce6f59daf874f957e7baecc3743d, type: 2}
+  itemAddedBoolEvent: {fileID: 11400000, guid: 9700ce6f59daf874f957e7baecc3743d, type: 2}
   stackOrder: []
   description: 'Inventory to store or record: '
   uniqueItems: 1

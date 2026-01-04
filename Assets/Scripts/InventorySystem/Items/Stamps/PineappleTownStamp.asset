@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e2c9d797b8a6a945ae22824a50428cd, type: 3}
   m_Name: PineappleTownStamp
   m_EditorClassIdentifier: 
-  ItemID: 
-  itemName: Cherry Town Stamp
+  itemName: Pineapple Town Stamp
   sprite: {fileID: 7367941054211865774, guid: 70e8717b5904a364e8286974ef860967, type: 3}
-  itemCategory: 1
+  itemCategory: 2
   stackable: 0
   description: Sweet town stamp
   stampSprite: {fileID: 7367941054211865774, guid: 70e8717b5904a364e8286974ef860967, type: 3}
