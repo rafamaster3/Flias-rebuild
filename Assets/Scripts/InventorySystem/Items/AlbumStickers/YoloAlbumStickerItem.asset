@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Yolo Sticker
   sprite: {fileID: -1802293880874766931, guid: d0068b8c3831d3b418549e2023fce2e7, type: 3}
-  itemCategory: 2
+  itemCategory: 3
   stackable: 0
   description: chill out bro
   albumStickerSprite: {fileID: -1802293880874766931, guid: d0068b8c3831d3b418549e2023fce2e7, type: 3}

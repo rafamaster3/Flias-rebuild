@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Medium healing potion
   sprite: {fileID: -8239665472022224647, guid: 9603114b902c5ea429c768d4c39dd739, type: 3}
-  itemCategory: 0
+  itemCategory: 1
   stackable: 1
   description: heals a bit more
   healAmount: 20

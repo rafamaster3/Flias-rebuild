@@ -5,6 +5,7 @@ public class FamilyData : Item
 {
     public Sprite photo;    
     public Animation animation;
+    [SerializeField] TextAsset dialogue;
 
     private void OnValidate()
     {

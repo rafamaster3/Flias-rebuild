@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: Basic healing Potion
   sprite: {fileID: -7434921824331560338, guid: 7ac8347ee82ce7d48abbe8897032bd0a, type: 3}
-  itemCategory: 0
+  itemCategory: 1
   stackable: 1
   description: heals a bit
   healAmount: 10

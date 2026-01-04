@@ -21,10 +21,14 @@ public class PlayerMovement : MonoBehaviour
     private bool runActive = false; // To track if sprint is active
     private bool stealthActive = false; // To track if stealth is active
 
+    PlayerState playerState;
 
     private void Start()
     {
-        if(TryGetComponent<PlayerInput>(out PlayerInput playerInput))
+
+        playerState = GetComponent<PlayerState>();
+
+        if (TryGetComponent<PlayerInput>(out PlayerInput playerInput))
             playerInput.SwitchCurrentActionMap("Player");
 
 
@@ -44,7 +48,6 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         // Saves player position constantly
-        var playerState = GetComponent<PlayerState>();
         playerState.PlayerData.Position = transform.position;
         playerState.PlayerData.Rotation = transform.rotation;
 

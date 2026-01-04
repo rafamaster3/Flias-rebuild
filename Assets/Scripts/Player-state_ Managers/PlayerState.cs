@@ -7,7 +7,7 @@ public class PlayerState : MonoBehaviour
 
     public PlayerSaveData PlayerData { get => playerData; set => playerData = value; }
 
-    private void Awake()
+    private void Start()
     {
         // Register this player in the manager
         PlayerManager.Instance.RegisterPlayer(this);
