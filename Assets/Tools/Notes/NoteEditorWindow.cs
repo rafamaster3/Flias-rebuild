@@ -34,7 +34,7 @@ public class NoteEditorWindow : EditorWindow
     private void LoadNotes()
     {
         notes.Clear();
-        string[] assetPaths = Directory.GetFiles("Assets/Notes", "*.asset");
+        string[] assetPaths = Directory.GetFiles("Assets/Components/Notes", "*.asset");
 
         foreach (string assetPath in assetPaths)
         {

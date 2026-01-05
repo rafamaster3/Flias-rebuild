@@ -1,0 +1,1 @@
+﻿{"inkVersion":21,"root":[["^Nunca me alegré tanto","\n","^Por qué?","\n","ev","str","^Tomé agua","/str","/ev",{"*":"0.c-0","flg":4},"ev","str","^Cerré  la puerta","/str","/ev",{"*":"0.c-1","flg":4},{"c-0":["\n","^Ah, te hidrataste","\n",{"->":"0.g-0"},{"#f":5}],"c-1":["\n","^Bien hecho","\n",{"->":"0.g-0"},{"#f":5}],"g-0":["done",{"#f":5}]}],"done",{"#f":1}],"listDefs":{}}

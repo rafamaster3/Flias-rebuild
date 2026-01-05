@@ -1,8 +1,9 @@
 using Ink.Runtime;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -12,12 +13,13 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] RectTransform buttonsScrollContent;
     [SerializeField] Button buttonPrefab;
     //Takes a Dialogue file from a FamilyData and reproduces it according to input
-    FamilyData familyData;
+    FamilyData _familyData;
     TextAsset dialogue;
     Story story;
+    List<Button> activeButtons = new List<Button>();
     bool activeChoices = false;
 
-    
+
 
     private void Start()
     {         
@@ -25,54 +27,122 @@ public class DialogueManager : MonoBehaviour
 
         if (dialogueTextDisplay)
             dialogueTextDisplay.text = "";
-
+    }
+    public void DialogueInteraction( FamilyData familyData )
+    {
+        if (familyData != _familyData)
+        {
+            _familyData = familyData;
+            LoadFamilyData( familyData );
+        }
+        ContinueStory();
     }
 
-    public void LoadFamilyData(FamilyData foundFamilyData)
+    public void LoadFamilyData(FamilyData familyData)
     {
-        familyData = foundFamilyData;
-        Debug.Log("FamilyData in player found: " + familyData.itemName);
-        dialogue = familyData.Dialogue;
+        dialogue = _familyData.Dialogue;
         story = new Story(dialogue.text);
     }
 
+    // Ink moves one line when continue is called.
+    // If there are choices in that line they load at the same time as the line. (Therefore some cases is good to delay the choices load as done here with bool hasChoicesevaluated before story.continue called but used after
+    // When a choice is made it stores the correct point of the story but doesn't moves until continue is called.
+    // A choice without immediate text will show blank for a line so an extra continue is needed to move forward
     public void ContinueStory()
     {
         dialogueUI?.gameObject.SetActive(true);
 
-        Debug.Log("Dialogue started with" + familyData.itemName);
-        if (story.canContinue)
+        bool canContinue = story.canContinue; // Avoids asking canContinue after story.continue has been called
+        bool hasChoices = story.currentChoices.Count > 0;
+
+        // Display next line
+        if (canContinue)
         {
-            story.Continue();
-            dialogueTextDisplay.text = story.currentText;
             activeChoices = false;
+            story.Continue();
+            if (!string.IsNullOrEmpty(story.currentText.Trim()))
+            {
+                PrintCurrentText();
+
+            }
+            else
+                ContinueStory(); // Skip empty lines
         }
-        if (story.currentChoices.Count > 0 && !activeChoices)
+
+        // If no choices are being display, create choices buttons
+        else if (story.currentChoices.Count > 0 && !activeChoices) 
         {
-            CreateChoiceButtons(story.currentChoices);
+            CreateChoiceButtons(story.currentChoices); 
             activeChoices = true;
         }
+        
+        // If no more story to continue and no choices, end dialogue
+         if (!canContinue && !hasChoices) // Uses the bool haschoices value before story.continue was called to delay one frame loading choices
+        { CloseDialogue(); }
     }
     void CreateChoiceButtons(List<Choice> choices)
     {
-        Debug.Log("enterCreateCHoice");
+
         foreach (Choice choice in choices)
         {
-            Button button = Instantiate(buttonPrefab,buttonsScrollContent.transform);
+            ClearCurrentText();
+            Button button = Instantiate(buttonPrefab,dialogueScrollContent.transform);
+            activeButtons.Add(button);
             if (button.GetComponentInChildren<TextMeshProUGUI>())
                 button.GetComponentInChildren<TextMeshProUGUI>().text = choice.text;
 
             button.onClick.AddListener(delegate { ChooseStoryChoice(choice); });
         }
+        dialogueTextDisplay.gameObject.SetActive(false);
+        ScrollToTop();
+
     }
     public void ChooseStoryChoice(Choice choice)
     {
+        ClearButtons();
         story.ChooseChoiceIndex(choice.index);
+        dialogueTextDisplay.gameObject.SetActive(true);
         ContinueStory();
     }
-   public void CloseDialogue()
+    void PrintCurrentText()
     {
+            dialogueTextDisplay.text = story.currentText;
+        ScrollToTop();
+    }
+    void ClearCurrentText()
+    { dialogueTextDisplay.text = "";
+    }
+    void ClearButtons()
+    {
+        foreach (var button in activeButtons)
+                {
+                    button.onClick.RemoveAllListeners();
+                    Destroy(button.gameObject);
+                }
+
+                activeButtons.Clear();
+    }
+    public void ScrollToTop()
+    {
+        StartCoroutine(ScrollToTopAfterLayout());
+    }
+    IEnumerator ScrollToTopAfterLayout()
+    {
+        yield return new WaitForEndOfFrame();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(dialogueScrollContent);
+
+        ScrollRect scroll = dialogueScrollContent.GetComponentInParent<ScrollRect>();
+        if (scroll != null)
+            scroll.verticalNormalizedPosition = 1f;
+    }
+
+
+    public void CloseDialogue()
+    {
+        _familyData = null;
+        story = null;
         dialogueTextDisplay.text = "";
+        ClearButtons();
         dialogueUI?.gameObject.SetActive(false);
     }
 }

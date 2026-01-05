@@ -89,8 +89,7 @@ Gracias mamá!
 === options ===
 //Using Gather to loop always back to -> options (the gather is at the end and looks: "- -> options")
 
-    + (others) 
-        [Estoy buscando a los demás para la cena de navidad, los has visto?]
+    + (others) [Estoy buscando a los demás para la cena de navidad, los has visto?]
                 Ada debe estar en la casa escuchando música
         
         ++ [Dónde está la casa?]
@@ -101,8 +100,7 @@ Gracias mamá!
             ++ [Chao Mamá!]
                 ->END    
         
-    + (where) 
-        [Y tú a dónde vas?]
+    + (where) [Y tú a dónde vas?]
             Voy a rezar con Rosita y ayudar a Marujita que está maluquita y les preparé un postre para compartir
         
             ++ [Y Rosita cómo sigue con su epilepsia?]
@@ -115,17 +113,14 @@ Gracias mamá!
                 ->END
                 
 VAR unaOtra = "una"  
-    + (story)
-        [Cuéntame {unaOtra} historia]
+    + (story) [Cuéntame {unaOtra} historia]
             ~unaOtra = "otra"
             -> PrintStories(-> options)
 
-    + (advice)
-        [Mamita, me das un consejo?]
+    + (advice) [Mamita, me das un consejo?]
             ->PrintAdvices(-> options)
            
-    + (bye)
-        [Chao mamita!]
+    + (bye) [Chao mamita!]
             ->END
         
 - -> options     

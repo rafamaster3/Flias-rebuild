@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: a8ee4242816403e459591ca479d95bfb
+guid: 47c16a2ed5e009745b6d3796c09b67e5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -722097831136448283
-    second: Rafa_rest_0
-  - first:
-      213: 4414045507343835453
-    second: Rafa_rest_1
-  - first:
-      213: 6148478377964011830
-    second: Rafa_rest_2
+      213: -2471447729535103858
+    second: IMG8_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -103,19 +97,6 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
     buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -132,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Rafa_rest_0
+      name: IMG8_0
       rect:
         serializedVersion: 2
-        x: 216
-        y: 156
-        width: 236
-        height: 759
+        x: 0
+        y: 0
+        width: 1600
+        height: 1049
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -147,52 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5e0380239d79af5f0800000000000000
-      internalID: -722097831136448283
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Rafa_rest_1
-      rect:
-        serializedVersion: 2
-        x: 560
-        y: 157
-        width: 231
-        height: 756
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d3163a79007d14d30800000000000000
-      internalID: 4414045507343835453
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Rafa_rest_2
-      rect:
-        serializedVersion: 2
-        x: 562
-        y: 759
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 63107bb3288c35550800000000000000
-      internalID: 6148478377964011830
+      spriteID: e8c4d106267a3bdd0800000000000000
+      internalID: -2471447729535103858
       vertices: []
       indices: 
       edges: []
@@ -211,9 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Rafa_rest_0: -722097831136448283
-      Rafa_rest_1: 4414045507343835453
-      Rafa_rest_2: 6148478377964011830
+      IMG8_0: -2471447729535103858
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

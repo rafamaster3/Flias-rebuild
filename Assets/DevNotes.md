@@ -61,11 +61,15 @@ Is centered on the interactable objects, each has:
 ## 
 
 
-Next:
+# Next:
 
-* Add dialogue to FamilyData, Pass dialogue to manager and display dialogue
+* Crear nenorias coleccionables y script para agregarlas al album
 * InteractSign not only Sprite renderer so the sign can be text for floating dialogues
+
+Middle term:
 * Add button to shops/interactables prefab to interact with a touch on mobile
+* Objects don't destroy on the inventories
 * If needed define a way to interact only with one object. Raycast may be the best to interact only with objects/persons you're looking at. Alternatively, suscribing OnInteract event from the player collider and use OverlapSphere to suscribe only the first object detected by the player collider
-* Objets don't destroy on the inventories
+
+Long term:
 * Make shop so they get the reference to the player buying and be able to call that player wallets from the shop, also assign a type of money to wallets an be able to design which type of money each shop accepts

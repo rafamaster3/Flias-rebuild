@@ -21,8 +21,7 @@ public class Family : InteractionScript
     { 
         Debug.Log("Interacting with family: " + data.itemName);
         tryAddItemEvent.Raise(data); // Try to add family data to inventory
-        dialogueManager.LoadFamilyData(data); // Load family data into dialogue manager
-        dialogueManager.ContinueStory();
+        dialogueManager.DialogueInteraction(data);
     }
 
     public override void Disable()

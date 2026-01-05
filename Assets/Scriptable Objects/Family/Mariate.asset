@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Mariate
   m_EditorClassIdentifier: Assembly-CSharp::FamilyData
   itemName: MariaTe
-  sprite: {fileID: 0}
+  sprite: {fileID: -1593923340964613472, guid: 847da8e8b01ff284183e07ed993e9936, type: 3}
   itemCategory: 0
   stackable: 0
   description: 
   photo: {fileID: 0}
   animation: {fileID: 0}
+  dialogue: {fileID: 4900000, guid: 8af53e9aa041cd149bf1e514b76679b5, type: 3}
