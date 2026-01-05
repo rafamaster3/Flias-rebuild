@@ -500,6 +500,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: P1MoneyWallet
       objectReference: {fileID: 0}
+    - target: {fileID: 4588277737714345012, guid: 0a248a753fa87724e98a0e227d344ba1, type: 3}
+      propertyPath: unityEventResponse.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4588277737714345012, guid: 0a248a753fa87724e98a0e227d344ba1, type: 3}
+      propertyPath: unityEventResponse.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: InventoryManager, Flias.InventoryAndShopping
+      objectReference: {fileID: 0}
+    - target: {fileID: 4588277737714345012, guid: 0a248a753fa87724e98a0e227d344ba1, type: 3}
+      propertyPath: unityEventResponse.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: Item, Flias.Core
+      objectReference: {fileID: 0}
     - target: {fileID: 4748030484203769351, guid: 0a248a753fa87724e98a0e227d344ba1, type: 3}
       propertyPath: m_IsActive
       value: 1

@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1563e98e3cbd9b340bfe1c8a53ca16ea, type: 3}
+  m_Script: {fileID: 11500000, guid: 80ba91269de648b429bbd459e7b71040, type: 3}
   m_Name: ItemDatabase
   m_EditorClassIdentifier: Assembly-CSharp::ItemDatabase
   items: []

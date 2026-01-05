@@ -5,13 +5,14 @@ using UnityEditor;
 using System;
 using UnityEngine;
 
+
 /// <summary>
 /// Inherit childs from this class to create items that 
 /// can be used in the inventory system as Items Types.
 /// E.g. Weapons, Potions, Materials, etc.
 /// </summary>
 
-public abstract class Item : ScriptableObject 
+public abstract class Item : ScriptableObject
 {
     private string itemID; // Never modify this value after creation to avoid breaking  ItemDatabase references used to Save/Load inventory
     [SerializeField] public string itemName = "Item";

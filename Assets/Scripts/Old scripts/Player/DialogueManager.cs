@@ -12,12 +12,15 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] RectTransform dialogueScrollContent;
     [SerializeField] RectTransform buttonsScrollContent;
     [SerializeField] Button buttonPrefab;
+    [SerializeField] bool buttonsInSameContainer;
     //Takes a Dialogue file from a FamilyData and reproduces it according to input
     FamilyData _familyData;
     TextAsset dialogue;
     Story story;
     List<Button> activeButtons = new List<Button>();
     bool activeChoices = false;
+    RectTransform content;
+
 
 
 
@@ -27,6 +30,8 @@ public class DialogueManager : MonoBehaviour
 
         if (dialogueTextDisplay)
             dialogueTextDisplay.text = "";
+
+        content = buttonsInSameContainer ? dialogueScrollContent : buttonsScrollContent;
     }
     public void DialogueInteraction( FamilyData familyData )
     {
@@ -85,15 +90,16 @@ public class DialogueManager : MonoBehaviour
 
         foreach (Choice choice in choices)
         {
-            ClearCurrentText();
-            Button button = Instantiate(buttonPrefab,dialogueScrollContent.transform);
+            if(buttonsInSameContainer) ClearCurrentText();
+            Button button = Instantiate(buttonPrefab, content);
             activeButtons.Add(button);
             if (button.GetComponentInChildren<TextMeshProUGUI>())
                 button.GetComponentInChildren<TextMeshProUGUI>().text = choice.text;
 
             button.onClick.AddListener(delegate { ChooseStoryChoice(choice); });
         }
-        dialogueTextDisplay.gameObject.SetActive(false);
+
+        if (buttonsInSameContainer) dialogueTextDisplay.gameObject.SetActive(false);
         ScrollToTop();
 
     }
@@ -101,7 +107,7 @@ public class DialogueManager : MonoBehaviour
     {
         ClearButtons();
         story.ChooseChoiceIndex(choice.index);
-        dialogueTextDisplay.gameObject.SetActive(true);
+        if (buttonsInSameContainer) dialogueTextDisplay.gameObject.SetActive(true);
         ContinueStory();
     }
     void PrintCurrentText()

@@ -1,0 +1,19 @@
+{
+    "name": "Flias.InventoryAndShopping",
+    "rootNamespace": "",
+    "references": [
+        "GUID:654484fafa4f69949aec8979a8c95132",
+        "GUID:4cee826d58ab80047886de768d9fa049",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
